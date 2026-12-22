@@ -55,7 +55,7 @@ export const trackedLinkDestinations: Record<TrackedLinkId, TrackedLinkDestinati
   linkedin: {
     id: "linkedin",
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/flypremium-oasis/",
+    href: "https://www.linkedin.com/company/flypremiumoasis/",
   },
 };
 

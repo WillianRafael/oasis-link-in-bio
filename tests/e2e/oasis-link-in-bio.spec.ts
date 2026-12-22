@@ -100,9 +100,17 @@ test.describe("Oasis link-in-bio", () => {
     await expect(page.getByRole("link", { name: /^X/i })).toHaveAttribute("data-analytics-id", "x");
     await expect(page.getByRole("link", { name: /LinkedIn/i })).toHaveAttribute(
       "data-destination-url",
-      "https://www.linkedin.com/in/flypremium-oasis/",
+      "https://www.linkedin.com/company/flypremiumoasis/",
     );
     await expect(page.getByRole("link", { name: /LinkedIn/i })).toHaveAttribute("data-analytics-id", "linkedin");
+  });
+
+  test("routes LinkedIn traffic only to the Oasis company page", async ({ page }) => {
+    await page.goto("/go/linkedin");
+    await expect(page.getByRole("link", { name: "Continuar agora" })).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/company/flypremiumoasis/",
+    );
   });
 
   test("exposes free click-tracking redirect routes", async ({ page }) => {

@@ -94,8 +94,8 @@ export const oasisConfig = {
     {
       network: "linkedin" as SocialNetwork,
       label: "LinkedIn",
-      handle: "flypremium-oasis",
-      href: "https://www.linkedin.com/in/flypremium-oasis/",
+      handle: "Oasis | Viagens Premium Planejadas",
+      href: "https://www.linkedin.com/company/flypremiumoasis/",
     },
   ],
   share: {
