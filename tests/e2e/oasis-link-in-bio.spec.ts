@@ -6,7 +6,7 @@ test.describe("Oasis link-in-bio", () => {
 
     await expect(page.locator('main[aria-label="Agregador de links da Oasis"]')).toBeVisible();
     await expect(page.locator(".site-home")).toHaveCount(0);
-    await expect(page.getByText("Oasis | Viagens Premium Planejadas")).toBeVisible();
+    await expect(page.locator("p.eyebrow").filter({ hasText: "Oasis | Viagens Premium Planejadas" })).toBeVisible();
     await expect(page.getByText("Fly Premium Oasis")).toHaveCount(0);
     await expect(
       page.getByRole("heading", { name: "A forma mais tranquila de planejar uma grande viagem." }),
@@ -116,7 +116,7 @@ test.describe("Oasis link-in-bio", () => {
   test("exposes free click-tracking redirect routes", async ({ page }) => {
     await page.goto("/go/official-site");
 
-    await expect(page.getByText("Oasis | Viagens Premium Planejadas")).toBeVisible();
+    await expect(page.locator("p.eyebrow").filter({ hasText: "Oasis | Viagens Premium Planejadas" })).toBeVisible();
     await expect(page.getByText("Fly Premium Oasis")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Abrindo Conhecer o site oficial" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Continuar agora" })).toHaveAttribute(
