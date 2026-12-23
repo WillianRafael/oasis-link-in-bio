@@ -6,7 +6,7 @@ test.describe("Oasis link-in-bio", () => {
 
     await expect(page.locator('main[aria-label="Agregador de links da Oasis"]')).toBeVisible();
     await expect(page.locator(".site-home")).toHaveCount(0);
-    await expect(page.locator("p.eyebrow").filter({ hasText: "Oasis | Viagens Premium Planejadas" })).toBeVisible();
+    await expect(page.locator("p.eyebrow").filter({ hasText: "Oasis | Viagens Planejadas" })).toBeVisible();
     await expect(page.getByText("Fly Premium Oasis")).toHaveCount(0);
     await expect(
       page.getByRole("heading", { name: "A forma mais tranquila de planejar uma grande viagem." }),
@@ -33,6 +33,8 @@ test.describe("Oasis link-in-bio", () => {
       "https://linksoasis.wr3solutions.com",
     );
 
+    await expect(page).toHaveTitle("Oasis | Viagens Planejadas");
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Oasis | Viagens Planejadas");
     const whatsapp = page.getByRole("link", { name: /Solicitar planejamento/i });
     await expect(whatsapp).toHaveAttribute("href", /\/go\/whatsapp$/);
     await expect(whatsapp).toHaveAttribute("data-analytics-id", "whatsapp");
@@ -64,7 +66,7 @@ test.describe("Oasis link-in-bio", () => {
     await expect(page.getByText("Suporte humano", { exact: true })).toBeVisible();
     await expect(page.getByText("Acompanhamento antes, durante e depois da viagem.")).toBeVisible();
 
-    await expect(page.getByText("Oasis | Viagens planejadas com inteligência e curadoria.")).toBeVisible();
+    await expect(page.locator("footer").getByText("Oasis | Viagens Planejadas", { exact: true })).toBeVisible();
     await expect(page.getByText("Copiar link")).toHaveCount(0);
   });
 
@@ -116,7 +118,7 @@ test.describe("Oasis link-in-bio", () => {
   test("exposes free click-tracking redirect routes", async ({ page }) => {
     await page.goto("/go/official-site");
 
-    await expect(page.locator("p.eyebrow").filter({ hasText: "Oasis | Viagens Premium Planejadas" })).toBeVisible();
+    await expect(page.locator("p.eyebrow").filter({ hasText: "Oasis | Viagens Planejadas" })).toBeVisible();
     await expect(page.getByText("Fly Premium Oasis")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Abrindo Conhecer o site oficial" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Continuar agora" })).toHaveAttribute(

@@ -1,6 +1,7 @@
 export type ServiceIcon = "sparkles" | "ticket" | "briefcase";
 export type SocialNetwork = "instagram" | "tiktok" | "youtube" | "x" | "linkedin";
 
+const brandSignature = "Oasis | Viagens Planejadas";
 const aggregatorUrl = "https://linksoasis.wr3solutions.com";
 const officialWebsiteUrl = "https://oasisflypremium.wr3solutions.com/";
 const publicUrl = process.env.NEXT_PUBLIC_SITE_URL ?? aggregatorUrl;
@@ -11,14 +12,14 @@ const whatsappMessage =
 export const oasisConfig = {
   publicUrl,
   brand: {
-    name: "Oasis | Viagens e Experiências",
-    eyebrow: "Oasis | Viagens Premium Planejadas",
-    footer: "Oasis | Viagens planejadas com inteligência e curadoria.",
+    name: brandSignature,
+    eyebrow: brandSignature,
+    footer: brandSignature,
     logoSrc: "/assets/oasis/logo.png",
     logoAlt: "Oasis",
   },
   seo: {
-    title: "Oasis | Viagens e Experiências",
+    title: brandSignature,
     description:
       "Planejamento personalizado de voos, hospedagens e experiências com curadoria, inteligência de milhas e suporte humano do início ao fim.",
     ogImage: "/og/oasis.png",
@@ -94,12 +95,12 @@ export const oasisConfig = {
     {
       network: "linkedin" as SocialNetwork,
       label: "LinkedIn",
-      handle: "Oasis | Viagens Premium Planejadas",
+      handle: brandSignature,
       href: "https://www.linkedin.com/company/flypremiumoasis/",
     },
   ],
   share: {
-    title: "Oasis | Viagens e Experiências",
+    title: brandSignature,
     text: "A forma mais tranquila de planejar uma grande viagem.",
   },
 } as const;
